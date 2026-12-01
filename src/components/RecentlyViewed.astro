@@ -1,0 +1,11 @@
+---
+import ProductCard from './ProductCard.astro';
+import type { ProductCardData } from '~/lib/catalogue';
+
+/** "Recently viewed" fabrics from the visitor's cookie; renders nothing when the list is empty. */
+interface Props { products: ProductCardData[]; class?: string }
+const { products, class: className } = Astro.props;
+---
+{products.length > 0 && (
+  <section class={className} aria-labelledby="recently-viewed-heading"><h2 id="recently-viewed-heading" class="font-serif text-2xl sm:text-3xl">Recently viewed</h2><div class="mt-6 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">{products.map((product) => <ProductCard product={product} />)}</div></section>
+)}

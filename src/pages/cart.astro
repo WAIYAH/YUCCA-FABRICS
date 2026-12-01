@@ -5,6 +5,7 @@ import FormAlert from '~/components/FormAlert.astro';
 import FormResult from '~/components/FormResult.astro';
 import Icon from '~/components/Icon.astro';
 import ProductCard from '~/components/ProductCard.astro';
+import RecentlyViewed from '~/components/RecentlyViewed.astro';
 import { PRODUCT_PLACEHOLDER_IMAGE } from '~/data/fabric-collection';
 import BaseLayout from '~/layouts/BaseLayout.astro';
 import { CartError, findCartId, setQuantity } from '~/lib/cart';
@@ -13,6 +14,7 @@ import { priceCart } from '~/lib/checkout';
 import { setFlash } from '~/lib/flash';
 import { formatMoney } from '~/lib/money';
 import { taxRate } from '~/lib/pricing';
+import { recentlyViewed } from '~/lib/recently-viewed';
 import { getSettings, whatsappUrl } from '~/lib/settings';
 
 // The bag form posts here (works without JS); with JS, quantity changes submit automatically.
@@ -38,7 +40,9 @@ if (Astro.request.method === 'POST') {
 const cartId = await findCartId(Astro);
 const { lines, code, coupon, totals } = await priceCart(cartId, Astro.locals.user?.id ?? null);
 const itemCount = lines.reduce((n, line) => n + line.quantity, 0);
-const suggestions = lines.length ? [] : (await featuredProducts(8)).filter((p) => p.stock > 0).slice(0, 4);
+// An empty bag shows the fabrics the visitor looked at, then featured ones they haven't seen there.
+const [recent, featured] = lines.length ? [[], []] : await Promise.all([recentlyViewed(Astro.cookies), featuredProducts(8)]);
+const suggestions = featured.filter((p) => p.stock > 0 && !recent.some((seen) => seen.id === p.id)).slice(0, 4);
 const settings = await getSettings(Astro.locals);
 ---
 <BaseLayout title="Your shopping bag | Yucca Homeware" noindex>
@@ -47,6 +51,7 @@ const settings = await getSettings(Astro.locals);
     {lines.length === 0 ? (
       <>
         <div class="rounded-3xl bg-white px-6 py-14 text-center shadow-sm ring-1 ring-ink/5"><span class="mx-auto grid h-16 w-16 place-items-center rounded-full bg-cream text-2xl text-forest"><Icon name="fa6-solid:bag-shopping" /></span><h2 class="mt-5 font-serif text-2xl">Your bag is waiting for something lovely</h2><p class="mt-2 text-sm text-gray-600">Explore the collection and find a fabric that feels like you.</p><a class="btn-primary mt-6" href="/shop">Browse fabrics</a></div>
+        <RecentlyViewed products={recent} class="mt-14" />
         {suggestions.length > 0 && <><h2 class="mt-14 font-serif text-2xl sm:text-3xl">You might like</h2><div class="mt-6 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">{suggestions.map((product) => <ProductCard product={product} />)}</div></>}
       </>
     ) : (
