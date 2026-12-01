@@ -1,12 +1,14 @@
 ---
 import Pagination from '~/components/Pagination.astro';
 import ProductCard from '~/components/ProductCard.astro';
+import RecentlyViewed from '~/components/RecentlyViewed.astro';
 import BaseLayout from '~/layouts/BaseLayout.astro';
 import { activeCategories, filterOptions, parseShopFilters, searchShop, SHOP_SORTS } from '~/lib/catalogue';
+import { recentlyViewed } from '~/lib/recently-viewed';
 import { breadcrumbJsonLd, siteOrigin } from '~/lib/seo';
 
 const filters = parseShopFilters(Astro.url.searchParams);
-const [categories, options, result] = await Promise.all([activeCategories(), filterOptions(), searchShop(filters)]);
+const [categories, options, result, recent] = await Promise.all([activeCategories(), filterOptions(), searchShop(filters), recentlyViewed(Astro.cookies)]);
 const { products, total, page, pages } = result;
 const filtered = Astro.url.search.replace(/[?&]?page=\d+/, '') !== '';
 ---
@@ -35,6 +37,7 @@ const filtered = Astro.url.search.replace(/[?&]?page=\d+/, '') !== '';
     )}
     <Pagination page={page} pages={pages} />
   </section>
+  <RecentlyViewed products={recent} class="mx-auto max-w-7xl px-5 pb-16" />
 </BaseLayout>
 
 <script>

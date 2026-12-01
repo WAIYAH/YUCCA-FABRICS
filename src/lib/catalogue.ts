@@ -1,4 +1,4 @@
-import { and, asc, desc, eq, gt, isNotNull, ne, notInArray, sql, type SQL, type SQLWrapper } from 'drizzle-orm';
+import { and, asc, desc, eq, gt, inArray, isNotNull, ne, notInArray, sql, type SQL, type SQLWrapper } from 'drizzle-orm';
 import { db, schema } from '~/lib/db';
 
 const p = schema.products;
@@ -37,6 +37,13 @@ export const bestSellers = (limit = 4) =>
 
 export const relatedProducts = (categoryId: number | null, productId: number, limit = 4) =>
   categoryId === null ? Promise.resolve([]) : cards().where(and(active, eq(p.categoryId, categoryId), ne(p.id, productId))).limit(limit);
+
+/** Active products with these ids, kept in the order given; ids of hidden or deleted products are skipped. */
+export async function productsByIds(ids: number[]): Promise<ProductCardData[]> {
+  if (ids.length === 0) return [];
+  const rows = await cards().where(and(active, inArray(p.id, ids)));
+  return ids.flatMap((id) => rows.filter((row) => row.id === id));
+}
 
 export async function productBySlug(slug: string) {
   const [product] = await db.select({ ...cardFields, sku: p.sku, description: p.description, categoryId: p.categoryId })

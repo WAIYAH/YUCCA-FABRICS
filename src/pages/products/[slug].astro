@@ -4,12 +4,14 @@ import { and, asc, count, desc, eq } from 'drizzle-orm';
 import Icon from '~/components/Icon.astro';
 import Price from '~/components/Price.astro';
 import ProductCard from '~/components/ProductCard.astro';
+import RecentlyViewed from '~/components/RecentlyViewed.astro';
 import { PRODUCT_PLACEHOLDER_IMAGE } from '~/data/fabric-collection';
 import BaseLayout from '~/layouts/BaseLayout.astro';
 import { productBySlug, relatedProducts } from '~/lib/catalogue';
 import { db, schema } from '~/lib/db';
 import { formatMoney, hasPrice } from '~/lib/money';
 import { deliveryFeeCents } from '~/lib/pricing';
+import { recentlyViewed, rememberViewed } from '~/lib/recently-viewed';
 import { absoluteUrl, brandedTitle, breadcrumbJsonLd, BUSINESS_NAME, businessId, metaDescription, siteOrigin } from '~/lib/seo';
 import { getSettings, whatsappUrl } from '~/lib/settings';
 
@@ -17,7 +19,7 @@ const product = await productBySlug(Astro.params.slug ?? '');
 if (!product) return Astro.rewrite('/404');
 
 const user = Astro.locals.user;
-const [images, related, reviews, eligible, [reviewTotal]] = await Promise.all([
+const [images, relatedRows, reviews, eligible, [reviewTotal], recent] = await Promise.all([
   db.select().from(schema.productImages).where(eq(schema.productImages.productId, product.id)).orderBy(asc(schema.productImages.sortOrder), asc(schema.productImages.id)),
   relatedProducts(product.categoryId, product.id),
   db.select({ rating: schema.productReviews.rating, title: schema.productReviews.title, review: schema.productReviews.review, createdAt: schema.productReviews.createdAt, name: schema.user.name })
@@ -30,7 +32,11 @@ const [images, related, reviews, eligible, [reviewTotal]] = await Promise.all([
     : Promise.resolve([]),
   db.select({ n: count() }).from(schema.productReviews)
     .where(and(eq(schema.productReviews.productId, product.id), eq(schema.productReviews.status, 'approved'))),
+  recentlyViewed(Astro.cookies, { exclude: product.id }),
 ]);
+rememberViewed(Astro.cookies, product.id);
+// A fabric already in "Recently viewed" isn't repeated under "You might also like".
+const related = relatedRows.filter((item) => !recent.some((seen) => seen.id === item.id));
 const reviewCount = reviewTotal?.n ?? 0;
 const canReview = eligible.length > 0;
 const mainImage = product.image ?? PRODUCT_PLACEHOLDER_IMAGE;
@@ -153,6 +159,7 @@ const consultationHref = `/consultations?type=${encodeURIComponent('Fabric and c
     {related.length > 0 && (
       <section class="py-16"><h2 class="font-serif text-3xl">You might also like</h2><div class="mt-7 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">{related.map((item) => <ProductCard product={item} />)}</div></section>
     )}
+    <RecentlyViewed products={recent} class:list={['pb-16', related.length === 0 && 'pt-16']} />
   </div>
 </BaseLayout>
 
