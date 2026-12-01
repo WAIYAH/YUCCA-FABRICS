@@ -31,10 +31,12 @@ const settings = await getSettings(Astro.locals);
 const numbers = await siteNumbers(settings);
 const categoryImages = ['koya-linen.jpeg', 'karla-linen.jpeg', 'harmony-linen.jpeg', 'coco-boucle.jpeg', 'bella-fur.jpeg', 'verola-linen.jpeg'];
 const heroSlides = [
-  { image: '/images/hero/neutral-living-room.jpg', alt: 'Bright living room with a cream sectional sofa, woven pouffe and textured cushions' },
-  { image: '/images/hero/dark-panelled-bedroom.jpg', alt: 'Bedroom with dark panelled walls, heavy linen curtains and a tufted bench' },
-  { image: '/images/hero/leather-sofa-living-room.jpg', alt: 'Sunlit living room with a tan leather sofa, white armchairs and patterned cushions' },
+  { name: 'neutral-living-room', alt: 'Bright living room with a cream sectional sofa, woven pouffe and textured cushions' },
+  { name: 'dark-panelled-bedroom', alt: 'Bedroom with dark panelled walls, heavy linen curtains and a tufted bench' },
+  { name: 'leather-sofa-living-room', alt: 'Sunlit living room with a tan leather sofa, white armchairs and patterned cushions' },
 ];
+// Each hero photo exists at 1920 and 960 px wide, so phones download the small one.
+const heroImage = (name: string) => ({ src: `/images/hero/${name}.webp`, srcset: `/images/hero/${name}-960.webp 960w, /images/hero/${name}.webp 1920w` });
 const origin = siteOrigin(Astro.url);
 const structuredData = [businessJsonLd(settings, origin), websiteJsonLd(origin)];
 ---
@@ -42,15 +44,14 @@ const structuredData = [businessJsonLd(settings, origin), websiteJsonLd(origin)]
   <section class="relative min-h-[600px] overflow-hidden bg-night text-white sm:min-h-[650px]">
     {heroSlides.map((slide, index) => (
       <div data-hero-slide class:list={['absolute inset-0 transition-opacity duration-1000', index === 0 ? 'opacity-100' : 'opacity-0']} aria-hidden={index === 0 ? undefined : 'true'}>
-        <img src={slide.image} alt={slide.alt} class="h-full w-full object-cover" width="1920" height="1080" loading={index === 0 ? 'eager' : 'lazy'} fetchpriority={index === 0 ? 'high' : undefined} />
+        <img {...heroImage(slide.name)} sizes="100vw" alt={slide.alt} class="h-full w-full object-cover" width="1920" height="1080" loading={index === 0 ? 'eager' : 'lazy'} fetchpriority={index === 0 ? 'high' : undefined} />
       </div>
     ))}
     <!-- Darker on the text side (and all over on phones, where text spans the width) so white text stays readable on light photos. -->
     <div class="absolute inset-0 bg-night/70 sm:bg-transparent sm:bg-gradient-to-r sm:from-night/90 sm:via-night/60 sm:to-night/10"></div>
     <div class="relative mx-auto flex min-h-[600px] max-w-7xl items-center px-6 pb-28 pt-20 sm:min-h-[650px] sm:py-24">
       <div class="max-w-2xl">
-        <p class="mb-6 text-xs uppercase tracking-[.3em] text-wheat">Fabrics · Upholstery · Interiors · Nairobi</p>
-        <h1 class="font-serif text-5xl leading-[1.08] sm:text-7xl">A softer place<br />to land.</h1>
+        <h1 class="font-serif text-5xl leading-[1.08] sm:text-7xl"><span class="mb-6 block font-sans text-xs uppercase leading-normal tracking-[.3em] text-wheat">Upholstery fabrics · Interior design · Nairobi</span> A softer place<br />to land.</h1>
         <p class="mt-6 max-w-lg text-base leading-7 text-white/85">Upholstery fabrics, skilled reupholstery and interior design from our Nairobi studio, delivered across Kenya. Find your fabric, let us help you imagine what’s possible, or learn the craft yourself.</p>
         <div class="mt-9 flex flex-wrap gap-3">
           <a href="/shop" class="rounded-full bg-white px-6 py-3 text-sm font-semibold text-forest transition hover:bg-sand">Explore fabrics</a>

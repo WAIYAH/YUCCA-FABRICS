@@ -6,6 +6,7 @@ import YuccaSprig from '~/components/YuccaSprig.astro';
 import BaseLayout from '~/layouts/BaseLayout.astro';
 import { formatLongDate, readMinutes } from '~/lib/format';
 import { journalCategories, journalImage, listPosts } from '~/lib/journal';
+import { breadcrumbJsonLd, siteOrigin } from '~/lib/seo';
 
 const params = Astro.url.searchParams;
 const q = (params.get('q') ?? '').trim().slice(0, 80);
@@ -20,7 +21,7 @@ const listUrl = (query: Record<string, string>) => {
   return search ? `/journal?${search}` : '/journal';
 };
 ---
-<BaseLayout title="Fabric, Upholstery & Interior Ideas Journal | Yucca Homeware" description="Practical advice on choosing upholstery fabrics, caring for furniture and styling a home in Kenya, from the Yucca Homeware team in Nairobi.">
+<BaseLayout title="Fabric, Upholstery & Interior Ideas Journal | Yucca Homeware" description="Practical advice on choosing upholstery fabrics, caring for furniture and styling a home in Kenya, from the Yucca Homeware team in Nairobi." structuredData={breadcrumbJsonLd(siteOrigin(Astro.url), [['Journal', '/journal']])}>
   <section class="relative overflow-hidden bg-cream px-5 py-16 text-center">
     <YuccaSprig class="pointer-events-none absolute -left-16 -top-10 hidden h-72 w-72 text-olive/10 sm:block" />
     <YuccaSprig class="pointer-events-none absolute -bottom-16 -right-16 hidden h-72 w-72 text-clay/10 sm:block" />

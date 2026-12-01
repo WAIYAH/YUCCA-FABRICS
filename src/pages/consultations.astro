@@ -9,6 +9,7 @@ import { BUDGET_RANGES, CONSULTATION_TIMES, CONSULTATION_TYPES, PROPERTY_TYPES, 
 import BaseLayout from '~/layouts/BaseLayout.astro';
 import { formatClock, todayInNairobi } from '~/lib/format';
 import { formatMoneyWhole } from '~/lib/money';
+import { breadcrumbJsonLd, siteOrigin } from '~/lib/seo';
 import { activeServices } from '~/lib/services';
 import { getSettings, setting, whatsappUrl } from '~/lib/settings';
 
@@ -39,12 +40,11 @@ const prepare = [
 ];
 const fileInput = 'form-control mt-1 text-sm file:mr-3 file:rounded-full file:border-0 file:bg-cream file:px-4 file:py-1.5 file:text-sm file:font-semibold file:text-forest';
 ---
-<BaseLayout title="Interior Design Consultation in Nairobi | Yucca Homeware" description="Book an interior design consultation with Yucca Homeware in Nairobi or online: fabric and colour advice, room styling and layout for homes across Kenya.">
+<BaseLayout title="Interior Design Consultation in Nairobi | Yucca Homeware" description="Book an interior design consultation with Yucca Homeware in Nairobi or online: fabric and colour advice, room styling and layout for homes across Kenya." structuredData={breadcrumbJsonLd(siteOrigin(Astro.url), [['Consultations', '/consultations']])}>
   <section class="relative grid overflow-hidden bg-forest text-white lg:min-h-[560px] lg:grid-cols-2">
     <YuccaSprig class="pointer-events-none absolute -left-16 bottom-0 h-80 w-80 text-white/5" />
     <div class="relative flex flex-col justify-center px-5 py-16 sm:px-8 lg:py-20 lg:pl-[max(1.25rem,calc((100vw-80rem)/2+1.25rem))]">
-      <p class="eyebrow">Interior design consultations</p>
-      <h1 class="mt-4 font-serif text-4xl leading-[1.1] sm:text-5xl lg:text-6xl">A room that feels<br /><span class="text-wheat">like it’s yours.</span></h1>
+      <h1 class="font-serif text-4xl leading-[1.1] sm:text-5xl lg:text-6xl"><span class="eyebrow mb-4 block font-sans leading-normal">Interior design consultations · Nairobi &amp; online</span> A room that feels<br /><span class="text-wheat">like it’s yours.</span></h1>
       <p class="mt-6 max-w-lg text-base leading-8 text-white/85">Talk through colour, fabric, layout and furnishing with a thoughtful design partner. Online or in person, we begin with what matters to you and finish with a plan you can act on.</p>
       <div class="mt-8 flex flex-wrap gap-3"><a href="#book" class="rounded-full bg-wheat px-6 py-3 text-sm font-semibold text-night shadow-md transition hover:bg-white">Book a consultation</a>{consultations.length > 0 && <a href="#packages" class="rounded-full border border-white/40 px-6 py-3 text-sm font-semibold transition hover:bg-white/10">Compare sessions</a>}</div>
       <ul class="mt-10 flex flex-wrap gap-3 text-xs font-medium">

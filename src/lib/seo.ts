@@ -12,6 +12,29 @@ export const siteOrigin = (requestUrl: URL) => env.SITE_URL || requestUrl.origin
 export const absoluteUrl = (path: string, origin: string) => new URL(path, origin).toString();
 export const businessId = (origin: string) => absoluteUrl('/#business', origin);
 
+/**
+ * Search engines should see one URL per page, so on the production domain http://, www. and a trailing slash
+ * redirect permanently to the SITE_URL form (https, bare host, no trailing slash). Returns null when the URL is
+ * already canonical or belongs to another host (localhost, workers.dev previews).
+ */
+export function canonicalRedirect(url: URL, siteUrl: string): string | null {
+  if (!URL.canParse(siteUrl)) return null;
+  const site = new URL(siteUrl);
+  if (url.host !== site.host && url.host !== `www.${site.host}`) return null;
+  const pathname = url.pathname.length > 1 ? url.pathname.replace(/\/+$/, '') : url.pathname;
+  if (url.host === site.host && url.protocol === site.protocol && pathname === url.pathname) return null;
+  return new URL((pathname || '/') + url.search, site).toString();
+}
+
+/**
+ * "Title | Yucca Homeware" when that fits a search result (about 60 characters), otherwise the title alone:
+ * Google already shows the site name above each result, so the suffix is the part worth dropping.
+ */
+export function brandedTitle(title: string, max = 60): string {
+  const branded = `${title} | ${BUSINESS_NAME}`;
+  return branded.length <= max ? branded : title;
+}
+
 /** Shortens text to search-snippet length, cutting at a word boundary. */
 export function metaDescription(text: string, max = 158): string {
   const clean = text.replace(/\s+/g, ' ').trim();

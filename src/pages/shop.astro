@@ -11,7 +11,7 @@ const { products, total, page, pages } = result;
 const filtered = Astro.url.search.replace(/[?&]?page=\d+/, '') !== '';
 ---
 <BaseLayout title="Upholstery Fabrics by the Metre in Nairobi | Yucca Homeware" description="Shop upholstery fabrics by the metre in Nairobi: bouclé, linen, velvet, fur and leather. Pay with M-Pesa and get delivery across Kenya." structuredData={breadcrumbJsonLd(siteOrigin(Astro.url), [['Shop', '/shop']])}>
-  <section class="bg-cream px-5 py-14 text-center"><p class="eyebrow">The Yucca collection</p><h1 class="mt-3 font-serif text-5xl">Fabrics to live with</h1><p class="mx-auto mt-4 max-w-xl text-sm leading-6 text-gray-600">Touchably beautiful textiles, chosen for real homes and the everyday moments inside them.</p></section>
+  <section class="bg-cream px-5 py-14 text-center"><h1 class="font-serif text-5xl"><span class="eyebrow mb-3 block font-sans leading-normal">Upholstery fabrics by the metre</span> Fabrics to live with</h1><p class="mx-auto mt-4 max-w-xl text-sm leading-6 text-gray-600">Touchably beautiful textiles, chosen for real homes and the everyday moments inside them.</p></section>
   <section class="mx-auto max-w-7xl px-5 py-12">
     <form class="mb-9 grid gap-3 rounded-3xl bg-white p-5 shadow-sm ring-1 ring-ink/5 sm:grid-cols-2 lg:grid-cols-4" role="search" aria-label="Filter fabrics">
       <label class="relative text-sm">Search
@@ -26,6 +26,7 @@ const filtered = Astro.url.search.replace(/[?&]?page=\d+/, '') !== '';
       <label class="text-sm">Minimum rating<select class="form-control mt-1" name="rating"><option value="0">Any rating</option>{[5, 4, 3, 2, 1].map((star) => <option value={star} selected={filters.rating === star}>{star}+ stars</option>)}</select></label>
       <div class="flex items-end gap-3"><button class="flex-1 rounded-full bg-forest px-6 py-3 text-sm font-semibold text-white transition hover:bg-olive">Find fabrics</button>{filtered && <a class="py-3 text-sm underline" href="/shop">Clear</a>}</div>
     </form>
+    <h2 class="sr-only">Fabrics in the collection</h2>
     <p class="mb-5 text-xs text-gray-500" role="status">{total} {total === 1 ? 'piece' : 'pieces'} in the collection</p>
     {products.length > 0 ? (
       <div class="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">{products.map((product) => <ProductCard product={product} />)}</div>

@@ -5,7 +5,7 @@ import YuccaSprig from '~/components/YuccaSprig.astro';
 import BaseLayout from '~/layouts/BaseLayout.astro';
 import { formatLongDate, readMinutes } from '~/lib/format';
 import { journalBodyHtml, journalImage, latestPosts, postBySlug } from '~/lib/journal';
-import { absoluteUrl, breadcrumbJsonLd, BUSINESS_NAME, businessId, metaDescription, siteOrigin } from '~/lib/seo';
+import { absoluteUrl, brandedTitle, breadcrumbJsonLd, BUSINESS_NAME, businessId, metaDescription, siteOrigin } from '~/lib/seo';
 
 const post = await postBySlug(Astro.params.slug ?? '');
 if (!post) return Astro.rewrite('/404');
@@ -27,7 +27,7 @@ const structuredData = [{
   articleSection: post.categoryName ?? undefined, author: publisher, publisher, mainEntityOfPage: articleUrl,
 }, breadcrumbJsonLd(origin, [['Journal', '/journal'], [post.title, `/journal/${post.slug}`]])];
 ---
-<BaseLayout title={`${post.title} | Yucca Homeware`} description={description} image={journalImage(post.image)} imageAlt={post.title} type="article" structuredData={structuredData}>
+<BaseLayout title={brandedTitle(post.title)} description={description} image={journalImage(post.image)} imageAlt={post.title} type="article" structuredData={structuredData}>
   <section class="bg-cream">
     <div class="mx-auto max-w-3xl px-5 pb-10 pt-10 text-center sm:pt-14">
       <a class="inline-flex items-center gap-2 text-sm font-medium text-forest" href="/journal"><Icon name="fa6-solid:arrow-left" class="text-xs" />The journal</a>

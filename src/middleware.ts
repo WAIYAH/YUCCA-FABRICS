@@ -2,6 +2,7 @@ import { env } from 'cloudflare:workers';
 import { defineMiddleware } from 'astro:middleware';
 import { auth, type SessionUser } from '~/lib/auth';
 import { setFlash, takeFlash } from '~/lib/flash';
+import { canonicalRedirect } from '~/lib/seo';
 
 // Machine-to-machine and file routes need no session, flash or page guards.
 const SKIP_SESSION = ['/api/mpesa/', '/media/', '/sitemap.xml', '/robots.txt'];
@@ -14,14 +15,11 @@ const SECURITY_HEADERS: Record<string, string> = {
   'Strict-Transport-Security': 'max-age=31536000; includeSubDomains',
 };
 
-// Search engines should see one host, so www.<domain> permanently redirects to the SITE_URL host.
-const canonicalHost = URL.canParse(env.SITE_URL) ? new URL(env.SITE_URL).host : '';
-
 export const onRequest = defineMiddleware(async (context, next) => {
   const { pathname } = context.url;
-  if (canonicalHost && context.url.host === `www.${canonicalHost}`) {
-    return Response.redirect(new URL(pathname + context.url.search, env.SITE_URL).toString(), 301);
-  }
+  const redirectTo = canonicalRedirect(context.url, env.SITE_URL);
+  // 308 keeps the method and body of a form post; 301 is the usual permanent redirect for page views.
+  if (redirectTo) return Response.redirect(redirectTo, ['GET', 'HEAD'].includes(context.request.method) ? 301 : 308);
   context.locals.user = null;
   context.locals.flash = null;
 
