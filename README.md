@@ -88,7 +88,35 @@ node scripts/seed.ts; pnpm wrangler d1 execute yucca-db --remote --file=seed/see
 pnpm make-admin you@example.com --remote
 ```
 
-Then enter the fabric prices (seeded as 0, shown as "Price on request") and the business details in `/admin`.
+Then enter the fabric prices (seeded as 0, shown as "Price on request") and the business details in `/admin`,
+and submit `https://<domain>/sitemap.xml` in Google Search Console and Bing Webmaster Tools.
+
+In the Cloudflare dashboard, turn on **SSL/TLS → Edge Certificates → Always Use HTTPS**. The Worker redirects pages
+to https itself, but files in `public/` (images, favicons) are served without running the Worker.
+
+## SEO
+
+- **Page tags.** Each page passes `title`, `description`, `image` and `structuredData` to `BaseLayout`, which
+  writes the canonical URL, Open Graph and Twitter tags, and JSON-LD. Helpers live in `src/lib/seo.ts`:
+  `brandedTitle()` adds "| Yucca Homeware" only when the title stays within about 60 characters, and
+  `metaDescription()` trims text to snippet length. There are also helpers for the business, website and breadcrumb
+  JSON-LD.
+- **One URL per page.** On the `SITE_URL` host, `http://`, `www.` and trailing-slash addresses redirect (301) to
+  `https://yuccahomeware.com/...` (`canonicalRedirect()`, called from `src/middleware.ts`). Query-string variants
+  such as shop filters keep the page's canonical URL.
+- **Sitemap.** `/sitemap.xml` is built from the database on each request: the static pages, active classes,
+  active fabrics and published journal posts. Add new public pages to `STATIC_PAGES` in `src/pages/sitemap.xml.ts`.
+- **robots.txt.** `src/pages/robots.txt.ts` blocks admin, account, API, order and class-booking pages. Sign-in, bag
+  and checkout stay crawlable on purpose: they carry a `noindex` tag, which search engines only obey if they are
+  allowed to fetch the page.
+- **Structured data.** The homepage, Services, About and Contact describe the business (`HomeGoodsStore`). Classes are
+  `Course`s and journal posts are `BlogPosting`s, and section pages have breadcrumbs. A fabric gets `Product` data
+  only once it has a price or an approved review, because Google rejects a product with neither.
+- **Icons.** `public/favicon.ico`, `icon-192.png` and `apple-touch-icon.png` are made from the logo emblem.
+- **Search engine verification.** Bing Webmaster Tools is verified by the `msvalidate.01` meta tag in
+  `BaseLayout`; keep it, or the site becomes unverified. When verifying with any tool, enter exactly
+  `https://yuccahomeware.com/` or use DNS verification (Cloudflare records set to "DNS only"). The redirecting
+  variants return an empty body, and Bing reports "Body tag not found".
 
 ## Project structure
 
@@ -105,7 +133,8 @@ src/
   styles/       Tailwind theme and component classes
 migrations/     SQL migrations for D1
 scripts/        seed and admin scripts
-public/images/  logo, fabric and service photos
+public/         favicons and app icons
+public/images/  logo, fabric, service and homepage hero photos (stock photos credited in CREDITS.md)
 tests/          unit tests
 ```
 
