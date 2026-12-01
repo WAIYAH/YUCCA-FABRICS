@@ -53,6 +53,7 @@ const { flash } = Astro.locals;
     <meta name="theme-color" content="#3F5320" />
     <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
     <link rel="canonical" href={canonical} />
+    <meta name="msvalidate.01" content="75DBC94387D9B61C0D6EAC7B8DBAA1CB" />
     <meta name="geo.region" content="KE-30" />
     <meta name="geo.placename" content="Nairobi" />
     <meta property="og:type" content={type} />
@@ -67,8 +68,9 @@ const { flash } = Astro.locals;
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
-    <link rel="icon" type="image/jpeg" href="/images/yucca-homeware-logo.jpeg" />
-    <link rel="apple-touch-icon" href="/images/yucca-homeware-logo.jpeg" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" href="/icon-192.png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
     {jsonLd && <script type="application/ld+json" set:html={jsonLd} />}
   </head>

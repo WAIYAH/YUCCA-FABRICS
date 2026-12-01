@@ -10,7 +10,7 @@ import { productBySlug, relatedProducts } from '~/lib/catalogue';
 import { db, schema } from '~/lib/db';
 import { formatMoney, hasPrice } from '~/lib/money';
 import { deliveryFeeCents } from '~/lib/pricing';
-import { absoluteUrl, breadcrumbJsonLd, BUSINESS_NAME, businessId, metaDescription, siteOrigin } from '~/lib/seo';
+import { absoluteUrl, brandedTitle, breadcrumbJsonLd, BUSINESS_NAME, businessId, metaDescription, siteOrigin } from '~/lib/seo';
 import { getSettings, whatsappUrl } from '~/lib/settings';
 
 const product = await productBySlug(Astro.params.slug ?? '');
@@ -44,7 +44,9 @@ const deliveryFee = deliveryFeeCents();
 const rating = reviewCount > 0 && product.averageRating !== null
   ? { '@type': 'AggregateRating', ratingValue: Number(product.averageRating).toFixed(1), reviewCount, bestRating: 5, worstRating: 1 }
   : undefined;
-const structuredData = [{
+// Google rejects a Product without a price, rating or review, so until the fabric has one of those the page
+// describes itself with the breadcrumb only.
+const structuredData = [...(!priced && reviews.length === 0 ? [] : [{
   '@context': 'https://schema.org', '@type': 'Product', name: product.name, description: product.description, sku: product.sku,
   image: [absoluteUrl(mainImage, origin), ...images.map((image) => absoluteUrl(image.image, origin))],
   brand: { '@type': 'Brand', name: BUSINESS_NAME }, category: product.categoryName ?? undefined,
@@ -61,8 +63,8 @@ const structuredData = [{
     availability: product.stock > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
     seller: { '@id': businessId(origin) }, areaServed: { '@type': 'Country', name: 'Kenya' },
   },
-}, breadcrumbJsonLd(origin, [['Shop', '/shop'], [product.name, `/products/${product.slug}`]])];
-const pageTitle = `${product.name} Upholstery Fabric, Nairobi | ${BUSINESS_NAME}`;
+}]), breadcrumbJsonLd(origin, [['Shop', '/shop'], [product.name, `/products/${product.slug}`]])];
+const pageTitle = brandedTitle(`${product.name} Upholstery Fabric, Nairobi`);
 const pageDescription = metaDescription(`${priced ? `${formatMoney(priceCents)} per ${product.unit}. ` : ''}${product.description} Delivered in Nairobi and across Kenya.`);
 const monthYear = new Intl.DateTimeFormat('en-GB', { month: 'short', year: 'numeric', timeZone: 'Africa/Nairobi' });
 const consultationHref = `/consultations?type=${encodeURIComponent('Fabric and colour selection')}#book`;

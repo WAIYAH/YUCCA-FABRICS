@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { breadcrumbJsonLd, businessJsonLd, metaDescription } from '~/lib/seo';
+import { brandedTitle, breadcrumbJsonLd, businessJsonLd, canonicalRedirect, metaDescription } from '~/lib/seo';
 import { DEFAULT_ADDRESS, DEFAULT_PHONE, telHref, whatsappUrl } from '~/lib/settings';
 
 const ORIGIN = 'https://yuccahomeware.com';
@@ -41,6 +41,37 @@ describe('contact links for the business number', () => {
     expect(telHref(DEFAULT_PHONE)).toBe('tel:+254119935009');
     expect(whatsappUrl({ business_phone: '0119935009' })).toBe('https://wa.me/254119935009');
     expect(whatsappUrl({})).toBe('https://wa.me/254119935009');
+  });
+});
+
+describe('brandedTitle', () => {
+  it('adds the business name when the title still fits a search result', () => {
+    expect(brandedTitle('Caring for linen upholstery')).toBe('Caring for linen upholstery | Yucca Homeware');
+  });
+
+  it('drops the business name rather than letting a long title run past 60 characters', () => {
+    const long = 'Reupholster or replace? Five signs your sofa is worth saving';
+    expect(brandedTitle(long)).toBe(long);
+  });
+});
+
+describe('canonicalRedirect', () => {
+  const redirect = (url: string) => canonicalRedirect(new URL(url), ORIGIN);
+
+  it('sends http, www and trailing-slash URLs to one https address, keeping the query', () => {
+    expect(redirect('http://yuccahomeware.com/shop')).toBe(`${ORIGIN}/shop`);
+    expect(redirect('https://www.yuccahomeware.com/shop?sort=new')).toBe(`${ORIGIN}/shop?sort=new`);
+    expect(redirect('https://yuccahomeware.com/shop/')).toBe(`${ORIGIN}/shop`);
+    expect(redirect('http://www.yuccahomeware.com/journal//')).toBe(`${ORIGIN}/journal`);
+    expect(redirect('http://yuccahomeware.com/')).toBe(`${ORIGIN}/`);
+  });
+
+  it('leaves canonical URLs and other hosts alone', () => {
+    expect(redirect('https://yuccahomeware.com/')).toBeNull();
+    expect(redirect('https://yuccahomeware.com/shop?page=2')).toBeNull();
+    expect(redirect('http://localhost:4321/shop/')).toBeNull();
+    expect(redirect('https://yucca.example.workers.dev/shop/')).toBeNull();
+    expect(canonicalRedirect(new URL('http://yuccahomeware.com/shop'), '')).toBeNull();
   });
 });
 
