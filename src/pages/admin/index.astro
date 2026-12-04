@@ -72,7 +72,7 @@ const monthLabel = (ym: string) => new Date(`${ym}-15T12:00:00Z`).toLocaleDateSt
     <section class="admin-card">
       <h2 class="font-serif text-xl sm:text-2xl">Next classes</h2>
       {nextClasses.length === 0 ? <p class="mt-4 text-sm text-gray-600">No confirmed classes coming up.</p> : (
-        <ul class="mt-4 grid gap-3">{nextClasses.map(({ booking, title }) => <li><a href={`/admin/training/${booking.reference}`} class="block rounded-2xl bg-sand p-4 transition hover:bg-cream"><span class="block font-semibold">{title}</span><span class="text-xs text-gray-600">{formatDateTime(booking.startsAt)} · {booking.name}</span>{!booking.meetingUrl && booking.platform !== 'whatsapp' && <span class="mt-1 block text-xs font-semibold text-clay">Meeting link needed</span>}</a></li>)}</ul>
+        <ul class="mt-4 grid gap-3">{nextClasses.map(({ booking, title }) => <li><a href={`/admin/training/${booking.reference}`} class="block rounded-2xl bg-sand p-4 transition hover:bg-cream"><span class="block font-semibold">{title}</span><span class="text-xs text-gray-600">{formatDateTime(booking.startsAt)} · {booking.name}</span>{!booking.meetingUrl && <span class="mt-1 block text-xs font-semibold text-clay">Meeting link needed</span>}</a></li>)}</ul>
       )}
     </section>
   </div>

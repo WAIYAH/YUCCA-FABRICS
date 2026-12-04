@@ -301,7 +301,8 @@ export const consultationImages = sqliteTable('consultation_images', {
 /* ---------- Virtual training (Yucca Homeware Consultant) ---------- */
 
 export const TRAINING_TRACKS = ['furniture', 'upholstery', 'interior'] as const;
-export const TRAINING_PLATFORMS = ['google_meet', 'zoom', 'whatsapp'] as const;
+/** Bookings made before WhatsApp video was withdrawn may still hold 'whatsapp': read them with `platformLabel()`. */
+export const TRAINING_PLATFORMS = ['google_meet', 'zoom'] as const;
 export const TRAINING_STATUSES = ['pending_payment', 'confirmed', 'completed', 'cancelled', 'expired'] as const;
 
 export const trainingCourses = sqliteTable('training_courses', {

@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { PLATFORM_LABELS } from '~/data/courses';
+import { platformLabel } from '~/data/courses';
 import { canAccess } from '~/lib/access';
 import { icsEvent } from '~/lib/ics';
 import { bookingUrl, bookingWithCourse } from '~/lib/training';
@@ -12,7 +12,7 @@ export const GET: APIRoute = async ({ params, locals, cookies }) => {
     return new Response('Not found', { status: 404 });
   }
   const { booking, course } = data;
-  const location = booking.meetingUrl ?? PLATFORM_LABELS[booking.platform];
+  const location = booking.meetingUrl ?? platformLabel(booking.platform);
   const body = icsEvent({
     uid: `${booking.reference}@yuccahomeware.com`,
     start: booking.startsAt,

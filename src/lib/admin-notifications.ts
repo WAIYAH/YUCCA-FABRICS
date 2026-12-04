@@ -1,4 +1,4 @@
-import { and, count, eq, gte, isNull, ne } from 'drizzle-orm';
+import { and, count, eq, gte, isNull } from 'drizzle-orm';
 import { db, schema } from '~/lib/db';
 import { todayInNairobi } from '~/lib/format';
 
@@ -16,7 +16,7 @@ export async function adminNotifications(): Promise<AdminNotification[]> {
   const c = schema.consultations;
   const [[orders], [classes], [consultations], [requests], [messages], [reviews]] = await db.batch([
     db.select({ n: count() }).from(o).where(eq(o.status, 'pending')),
-    db.select({ n: count() }).from(t).where(and(eq(t.status, 'confirmed'), gte(t.startsAt, new Date()), isNull(t.meetingUrl), ne(t.platform, 'whatsapp'))),
+    db.select({ n: count() }).from(t).where(and(eq(t.status, 'confirmed'), gte(t.startsAt, new Date()), isNull(t.meetingUrl))),
     db.select({ n: count() }).from(c).where(and(eq(c.status, 'pending'), gte(c.preferredDate, todayInNairobi()))),
     db.select({ n: count() }).from(schema.serviceRequests).where(eq(schema.serviceRequests.status, 'new')),
     db.select({ n: count() }).from(schema.contacts).where(eq(schema.contacts.status, 'new')),

@@ -2,7 +2,7 @@
 import { env } from 'cloudflare:workers';
 import { and, asc, count, eq, gt, inArray, lt, or, sql } from 'drizzle-orm';
 import type { TRAINING_PLATFORMS } from '~/db/schema';
-import { PLATFORM_LABELS, TRAINING_RULES } from '~/data/courses';
+import { platformLabel, TRAINING_RULES } from '~/data/courses';
 import { newAccessToken } from '~/lib/access';
 import { availableStarts, hourSlots, type SlotRules } from '~/lib/availability';
 import { constraintFailed, db, runBatch, schema } from '~/lib/db';
@@ -166,7 +166,7 @@ export async function afterConfirmed(bookingId: number) {
     sendBookingEmail(booking, course, 'confirmed'),
     emailBusinessDirect(`New paid class: ${course.title}, ${formatLongDate(booking.startsAt)} ${formatTime(booking.startsAt)}`, [
       `${booking.name} <${booking.email}>, ${booking.phone}`,
-      `${booking.hours} hour(s) on ${PLATFORM_LABELS[booking.platform]} · ${formatMoney(booking.totalCents)} paid · skill level: ${booking.skillLevel}`,
+      `${booking.hours} hour(s) on ${platformLabel(booking.platform)} · ${formatMoney(booking.totalCents)} paid · skill level: ${booking.skillLevel}`,
       `Goals: ${booking.goals}`,
       booking.meetingUrl ? `Meeting link: ${booking.meetingUrl}` : `No meeting link yet: add one in admin → Classes (${new URL(`/admin/training/${booking.reference}`, env.SITE_URL)}).`,
     ]),
@@ -200,12 +200,10 @@ export const bookingUrl = (reference: string) => new URL(`/classes/booking/${ref
 export async function sendBookingEmail(booking: Booking, course: Course, kind: 'confirmed' | 'link' | 'rescheduled') {
   const end = new Date(booking.startsAt.getTime() + booking.hours * HOUR);
   const when = `${formatLongDate(booking.startsAt)} at ${formatTime(booking.startsAt)} (Nairobi time, EAT)`;
-  const platform = PLATFORM_LABELS[booking.platform];
+  const platform = platformLabel(booking.platform);
   const join = booking.meetingUrl
     ? `Join on ${platform}: ${booking.meetingUrl}`
-    : booking.platform === 'whatsapp'
-      ? `We’ll call you on WhatsApp video at ${booking.phone} at the start time.`
-      : `We’ll email your ${platform} link before the session. It will also appear on your booking page.`;
+    : `We’ll email your ${platform} link before the session. It will also appear on your booking page.`;
   const subject = {
     confirmed: `Confirmed: ${course.title} on ${formatLongDate(booking.startsAt)}`,
     link: `Your ${platform} link for ${course.title}`,

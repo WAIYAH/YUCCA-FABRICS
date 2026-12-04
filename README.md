@@ -6,7 +6,7 @@ Customers can:
 
 - browse and buy upholstery fabrics (bag, coupons, checkout, M-Pesa or bank transfer)
 - request upholstery services and book interior-design consultations
-- book paid virtual classes on Google Meet, Zoom or WhatsApp video
+- book paid virtual classes on Google Meet or Zoom
 - read the journal, view the fabric lookbook and manage orders, bookings and favourites in their account
 
 Staff run the business from `/admin`: orders, products and categories, services, consultations, service

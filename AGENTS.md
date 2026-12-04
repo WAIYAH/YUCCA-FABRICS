@@ -94,6 +94,9 @@ After changing `wrangler.jsonc` bindings or vars, run `pnpm cf-typegen` to refre
   `telHref()` and `siteNumbers()` (live counts plus admin-verified milestones only; never hard-code statistics).
 - Customers reach the business only through the website (forms, bookings, checkout), phone and email; there are no
   WhatsApp chat links. Send enquiries to the contact form with `contactHref(topic)`, which pre-fills the subject.
+  Classes run on Google Meet or Zoom only. Older bookings may still store `platform = 'whatsapp'`, so show a stored
+  booking's platform with `platformLabel()` / `platformDetails()` from `~/data/courses`, never by indexing
+  `PLATFORM_LABELS` directly.
 - Status pills use `<StatusBadge>`; labels come from `~/lib/labels` (`statusLabel`, `paymentMethodLabel`).
 - Header navigation is defined once in the `navLinks` and `serviceLinks` arrays in `src/components/Header.astro`
   and rendered for desktop and mobile; add pages there, not in two places. New public pages also go in

@@ -74,7 +74,7 @@ const num = 'grid h-8 w-8 shrink-0 place-items-center rounded-full bg-forest fon
 
     <fieldset class="grid gap-3 rounded-3xl bg-white p-6 shadow-sm ring-1 ring-ink/5 sm:p-8">
       <legend class="contents"><span class={step}><span class={num}>3</span>How you’d like to meet</span></legend>
-      <div class="grid gap-3 md:grid-cols-3">
+      <div class="grid gap-3 md:grid-cols-2">
         {(Object.keys(PLATFORM_LABELS) as (keyof typeof PLATFORM_LABELS)[]).map((key) => (
           <label class="flex cursor-pointer flex-col gap-2 rounded-2xl border border-ink/15 p-4 transition hover:border-forest/50 has-[:checked]:border-forest has-[:checked]:bg-cream has-[:checked]:ring-1 has-[:checked]:ring-forest">
             <span class="flex items-center gap-3"><input type="radio" name="platform" value={key} checked={key === 'google_meet'} required class="h-4 w-4 accent-forest" data-platform /><Icon name={PLATFORM_DETAILS[key].icon} class="text-lg text-forest" /><strong class="text-sm">{PLATFORM_LABELS[key]}</strong></span>
@@ -88,7 +88,7 @@ const num = 'grid h-8 w-8 shrink-0 place-items-center rounded-full bg-forest fon
       <legend class="contents"><span class:list={[step, 'sm:col-span-2']}><span class={num}>4</span>About you</span></legend>
       <label class="text-sm font-medium sm:col-span-2">Full name<input class="form-control mt-1" name="name" required maxlength="150" autocomplete="name" value={user?.name ?? ''} /></label>
       <label class="text-sm font-medium">Email<input class="form-control mt-1" type="email" name="email" required autocomplete="email" value={user?.email ?? ''} /></label>
-      <label class="text-sm font-medium">Phone (M-Pesa / WhatsApp)<input class="form-control mt-1" type="tel" name="phone" required autocomplete="tel" value={user?.phone ?? ''} placeholder="0712 345 678" /></label>
+      <label class="text-sm font-medium">Phone (for M-Pesa)<input class="form-control mt-1" type="tel" name="phone" required autocomplete="tel" value={user?.phone ?? ''} placeholder="0712 345 678" /></label>
       <label class="text-sm font-medium sm:col-span-2">Your experience<select class="form-control mt-1" name="skill_level" required><option value="">Choose one</option>{SKILL_LEVELS.map((level) => <option>{level}</option>)}</select></label>
       <label class="text-sm font-medium sm:col-span-2">What would you like to get out of the session?<textarea class="form-control mt-1" name="goals" rows="4" minlength="10" maxlength="5000" required placeholder="For example: I’m choosing a sofa for a small living room and want to understand frames and fabrics."></textarea></label>
       {!user && <p class="text-xs text-gray-500 sm:col-span-2"><a class="font-semibold text-forest underline" href={`/auth/login?next=${encodeURIComponent(Astro.url.pathname + '#book')}`}>Sign in</a> to keep your classes in your account (optional).</p>}

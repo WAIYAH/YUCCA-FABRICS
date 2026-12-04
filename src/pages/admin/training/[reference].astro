@@ -2,7 +2,7 @@
 import { desc, eq } from 'drizzle-orm';
 import Icon from '~/components/Icon.astro';
 import StatusBadge from '~/components/StatusBadge.astro';
-import { PLATFORM_LABELS } from '~/data/courses';
+import { platformLabel } from '~/data/courses';
 import AdminLayout from '~/layouts/AdminLayout.astro';
 import { done, text } from '~/lib/admin-form';
 import { db, schema } from '~/lib/db';
@@ -97,7 +97,7 @@ const nairobiDate = new Date(booking.startsAt.getTime() + 3 * 3_600_000).toISOSt
         <div class="flex flex-wrap items-center gap-3"><StatusBadge status={booking.status} />{payment && <StatusBadge status={payment.status} />}<span class="text-sm text-gray-600">{formatMoney(booking.totalCents)} ({booking.hours} × {formatMoney(booking.rateCents)})</span></div>
         <dl class="mt-5 grid gap-4 text-sm sm:grid-cols-2">
           <div><dt class="text-xs uppercase tracking-wider text-gray-500">Customer</dt><dd class="mt-1 font-semibold">{booking.name}</dd><dd><a class="underline" href={`mailto:${booking.email}`}>{booking.email}</a></dd><dd><a class="underline" href={`tel:${booking.phone}`}>{booking.phone}</a></dd></div>
-          <div><dt class="text-xs uppercase tracking-wider text-gray-500">Platform</dt><dd class="mt-1 font-semibold">{PLATFORM_LABELS[booking.platform]}</dd><dd>Experience: {booking.skillLevel}</dd></div>
+          <div><dt class="text-xs uppercase tracking-wider text-gray-500">Platform</dt><dd class="mt-1 font-semibold">{platformLabel(booking.platform)}</dd><dd>Experience: {booking.skillLevel}</dd></div>
           <div class="sm:col-span-2"><dt class="text-xs uppercase tracking-wider text-gray-500">Goals</dt><dd class="mt-1 whitespace-pre-line leading-6">{booking.goals}</dd></div>
           {payment?.reference && <div><dt class="text-xs uppercase tracking-wider text-gray-500">Payment reference</dt><dd class="mt-1 font-mono">{payment.reference}</dd></div>}
           <div><dt class="text-xs uppercase tracking-wider text-gray-500">Booked</dt><dd class="mt-1">{formatDateTime(booking.createdAt)}</dd></div>

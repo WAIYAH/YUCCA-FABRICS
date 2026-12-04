@@ -38,7 +38,7 @@ const prepare = [
   ['fa6-solid:pen-to-square', 'Your questions', 'Jot them down beforehand so nothing gets forgotten.'],
 ];
 const faqs = [
-  ['Do I need special software?', 'No. Google Meet runs in your web browser, Zoom works in its free app or browser, and WhatsApp video works on your phone.'],
+  ['Do I need special software?', 'No. Google Meet runs in your web browser, and Zoom works in its free app or browser.'],
   ['How do I pay?', 'After you choose a time we send an M-Pesa prompt to your phone. Payment is required before the session, and your booking is confirmed as soon as it’s received.'],
   ['Can I book more than one hour?', `Yes. Choose 1 to ${TRAINING_RULES.maxHours} hours in a single session; each hour is charged at the course’s hourly rate. For a longer programme, contact us.`],
   ['Are sessions one-to-one?', 'Booked sessions are for you (or you and your household). Training for a team, class or group is quoted separately.'],
@@ -60,7 +60,7 @@ const structuredData = [
   })),
 ];
 ---
-<BaseLayout title="Online Upholstery & Interior Design Classes | Yucca Homeware" description={`Live one-to-one virtual training from Yucca Homeware Consultant on Google Meet, Zoom or WhatsApp video. ${courses.length} courses from ${formatMoneyWhole(minRate)} per hour, paid with M-Pesa.`} image={serviceImage('design-desk-swatches.jpg')} structuredData={structuredData}>
+<BaseLayout title="Online Upholstery & Interior Design Classes | Yucca Homeware" description={`Live one-to-one virtual training from Yucca Homeware Consultant on Google Meet or Zoom. ${courses.length} courses from ${formatMoneyWhole(minRate)} per hour, paid with M-Pesa.`} image={serviceImage('design-desk-swatches.jpg')} structuredData={structuredData}>
   <!-- Hero -->
   <section class="relative overflow-hidden bg-night text-white">
     <YuccaSprig class="pointer-events-none absolute -left-24 -top-24 h-[28rem] w-[28rem] text-white/[.04]" />
@@ -74,7 +74,7 @@ const structuredData = [
           <a href="#book" class="rounded-full border border-white/40 px-6 py-3 text-sm font-semibold transition hover:bg-white/10">Book a session</a>
         </div>
         <ul class="mt-10 flex flex-wrap gap-3 text-xs font-medium">
-          <li class="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 ring-1 ring-white/15"><Icon name="fa6-solid:video" class="text-wheat" />Live on Google Meet, Zoom or WhatsApp</li>
+          <li class="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 ring-1 ring-white/15"><Icon name="fa6-solid:video" class="text-wheat" />Live on Google Meet or Zoom</li>
           <li class="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 ring-1 ring-white/15"><Icon name="fa6-solid:tag" class="text-wheat" />From {formatMoneyWhole(minRate)}/hour</li>
           <li class="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 ring-1 ring-white/15"><Icon name="fa6-solid:mobile-screen-button" class="text-wheat" />Pay with M-Pesa</li>
         </ul>
@@ -204,8 +204,8 @@ const structuredData = [
   <!-- Platforms -->
   <section class="bg-white py-16">
     <div class="mx-auto max-w-7xl px-5">
-      <div class="mx-auto max-w-2xl text-center"><p class="eyebrow">Meet the way you like</p><h2 class="mt-3 font-serif text-3xl sm:text-4xl">Google Meet, Zoom or WhatsApp video</h2></div>
-      <div class="mt-10 grid gap-5 md:grid-cols-3">
+      <div class="mx-auto max-w-2xl text-center"><p class="eyebrow">Meet the way you like</p><h2 class="mt-3 font-serif text-3xl sm:text-4xl">Google Meet or Zoom</h2></div>
+      <div class="mx-auto mt-10 grid max-w-4xl gap-5 md:grid-cols-2">
         {(Object.keys(PLATFORM_LABELS) as (keyof typeof PLATFORM_LABELS)[]).map((key) => <div class="rounded-3xl bg-sand p-6 ring-1 ring-ink/5"><Icon name={PLATFORM_DETAILS[key].icon} class="text-2xl text-forest" /><h3 class="mt-3 font-serif text-xl">{PLATFORM_LABELS[key]}</h3><p class="mt-2 text-sm leading-6 text-gray-600">{PLATFORM_DETAILS[key].note}</p></div>)}
       </div>
     </div>

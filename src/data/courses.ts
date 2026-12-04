@@ -176,13 +176,14 @@ export const courseLook = (slug: string): CourseLook =>
 export const PLATFORM_LABELS = {
   google_meet: 'Google Meet',
   zoom: 'Zoom',
-  whatsapp: 'WhatsApp video',
 } as const;
 
-/** The five guidelines from the rates PDF, word for word. */
+type Platform = keyof typeof PLATFORM_LABELS;
+
+/** The five guidelines from the rates PDF (WhatsApp video has since been withdrawn). */
 export const BOOKING_GUIDELINES = [
   'Minimum booking: 1 hour.',
-  'Sessions are conducted virtually via Google Meet, Zoom or WhatsApp video.',
+  'Sessions are conducted virtually via Google Meet or Zoom.',
   'Additional time is charged at the applicable hourly rate.',
   'Payment is required before the session.',
   'Group training is quoted separately.',
@@ -203,7 +204,14 @@ export const SKILL_LEVELS = ['Complete beginner', 'Some experience', 'Working pr
 export const PLATFORM_DETAILS = {
   google_meet: { icon: 'fa6-solid:video', note: 'A Meet link and calendar invite are emailed to you once you’ve paid. Works in your browser.' },
   zoom: { icon: 'fa6-solid:display', note: 'We email your Zoom link before the session. Use the Zoom app or your browser.' },
-  whatsapp: { icon: 'fa6-brands:whatsapp', note: 'We video-call the phone number you give us at the start time.' },
 } as const;
+
+/*
+ * A stored booking's platform. Bookings made while WhatsApp video was offered still hold 'whatsapp', which has
+ * no entry above; they show as a plain video call, and staff send a Meet or Zoom link like any other booking.
+ */
+export const platformLabel = (platform: string): string => PLATFORM_LABELS[platform as Platform] ?? 'Video call';
+export const platformDetails = (platform: string): { icon: string; note: string } =>
+  PLATFORM_DETAILS[platform as Platform] ?? { icon: 'fa6-solid:video', note: 'We email your meeting link before the session.' };
 
 export const LEVEL_LABELS = { beginner: 'Beginner', 'all levels': 'All levels', advanced: 'Advanced' } as const;
