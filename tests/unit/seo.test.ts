@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { brandedTitle, breadcrumbJsonLd, businessJsonLd, canonicalRedirect, metaDescription } from '~/lib/seo';
-import { DEFAULT_ADDRESS, DEFAULT_PHONE, telHref, whatsappUrl } from '~/lib/settings';
+import { contactHref, DEFAULT_ADDRESS, DEFAULT_PHONE, telHref } from '~/lib/settings';
 
 const ORIGIN = 'https://yuccahomeware.com';
 
@@ -36,11 +36,13 @@ describe('businessJsonLd', () => {
   });
 });
 
-describe('contact links for the business number', () => {
-  it('builds tel: and WhatsApp links in international format from a local Kenyan number', () => {
+describe('contact links', () => {
+  it('builds a tel: link from the business number', () => {
     expect(telHref(DEFAULT_PHONE)).toBe('tel:+254119935009');
-    expect(whatsappUrl({ business_phone: '0119935009' })).toBe('https://wa.me/254119935009');
-    expect(whatsappUrl({})).toBe('https://wa.me/254119935009');
+  });
+
+  it('points enquiries at the contact form with an encoded subject', () => {
+    expect(contactHref('Price of Santa Boucle (YF-001)')).toBe('/contact?topic=Price%20of%20Santa%20Boucle%20(YF-001)');
   });
 });
 

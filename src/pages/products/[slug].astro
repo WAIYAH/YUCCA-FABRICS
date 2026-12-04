@@ -13,7 +13,7 @@ import { formatMoney, hasPrice } from '~/lib/money';
 import { deliveryFeeCents } from '~/lib/pricing';
 import { recentlyViewed, rememberViewed } from '~/lib/recently-viewed';
 import { absoluteUrl, brandedTitle, breadcrumbJsonLd, BUSINESS_NAME, businessId, metaDescription, siteOrigin } from '~/lib/seo';
-import { getSettings, whatsappUrl } from '~/lib/settings';
+import { contactHref } from '~/lib/settings';
 
 const product = await productBySlug(Astro.params.slug ?? '');
 if (!product) return Astro.rewrite('/404');
@@ -42,7 +42,6 @@ const canReview = eligible.length > 0;
 const mainImage = product.image ?? PRODUCT_PLACEHOLDER_IMAGE;
 const priced = hasPrice(product.priceCents);
 const priceCents = product.salePriceCents ?? product.priceCents;
-const settings = await getSettings(Astro.locals);
 const origin = siteOrigin(Astro.url);
 const url = absoluteUrl(`/products/${product.slug}`, origin);
 const deliveryFee = deliveryFeeCents();
@@ -108,7 +107,7 @@ const consultationHref = `/consultations?type=${encodeURIComponent('Fabric and c
         </dl>
         {!priced ? (
           <div class="mt-7">
-            <a href={whatsappUrl(settings, `Hello Yucca Homeware, what is the price of ${product.name} (${product.sku})?`)} target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-full bg-forest px-7 py-3 text-sm font-semibold text-white transition hover:bg-olive"><Icon name="fa6-brands:whatsapp" />Ask for the price on WhatsApp<span class="sr-only"> (opens in a new tab)</span></a>
+            <a href={contactHref(`Price of ${product.name} (${product.sku})`)} class="inline-flex items-center gap-2 rounded-full bg-forest px-7 py-3 text-sm font-semibold text-white transition hover:bg-olive"><Icon name="fa6-regular:envelope" />Ask for the price</a>
             <p class="mt-3 text-xs text-gray-500">We’re finalising prices for this fabric. Message us for today’s price per {product.unit} or to order.</p>
           </div>
         ) : product.stock > 0 && (

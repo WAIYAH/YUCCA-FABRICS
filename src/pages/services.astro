@@ -13,7 +13,7 @@ import { todayInNairobi } from '~/lib/format';
 import { formatMoneyWhole } from '~/lib/money';
 import { breadcrumbJsonLd, businessId, businessJsonLd, metaDescription, siteOrigin } from '~/lib/seo';
 import { activeServices, isConsultationService } from '~/lib/services';
-import { DEFAULT_PHONE, getSettings, setting, telHref, whatsappUrl } from '~/lib/settings';
+import { DEFAULT_PHONE, getSettings, setting, telHref } from '~/lib/settings';
 
 const [services, [fabrics]] = await Promise.all([
   activeServices(),
@@ -128,7 +128,7 @@ const fileInput = 'form-control mt-1 text-sm file:mr-3 file:rounded-full file:bo
               <li class="flex gap-3"><Icon name="fa6-solid:file-invoice" class="mt-1 shrink-0 text-wheat" /><span>You get a clear quote before any work starts.</span></li>
               <li class="flex gap-3"><Icon name="fa6-solid:camera" class="mt-1 shrink-0 text-wheat" /><span>A photo of the piece helps us advise you faster.</span></li>
             </ul>
-            <div class="mt-10 flex flex-wrap gap-3 text-sm font-semibold"><a href={telHref(setting(settings, 'business_phone', DEFAULT_PHONE))} class="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-forest"><Icon name="fa6-solid:phone" />Call us</a><a href={whatsappUrl(settings)} target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-full border border-white/40 px-5 py-2.5"><Icon name="fa6-brands:whatsapp" />WhatsApp</a></div>
+            <div class="mt-10 flex flex-wrap gap-3 text-sm font-semibold"><a href={telHref(setting(settings, 'business_phone', DEFAULT_PHONE))} class="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-forest"><Icon name="fa6-solid:phone" />Call us</a></div>
           </div>
         </aside>
         <form data-ajax-form="serviceRequest" action={actions.serviceRequest} enctype="multipart/form-data" method="post" class="grid gap-4 p-8 sm:grid-cols-2 sm:p-10">

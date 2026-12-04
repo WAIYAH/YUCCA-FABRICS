@@ -21,12 +21,8 @@ export const DEFAULT_ADDRESS = 'Nairobi, Kenya';
 /** "tel:+254119935009" */
 export const telHref = (phone: string) => `tel:${phone.replace(/[^0-9+]/g, '')}`;
 
-/** The admin's WhatsApp URL, or wa.me with the business phone in international format. */
-export function whatsappUrl(settings: Settings, text?: string): string {
-  const configured = setting(settings, 'whatsapp_url');
-  const base = configured || `https://wa.me/${setting(settings, 'business_phone', DEFAULT_PHONE).replace(/\D/g, '').replace(/^0/, '254')}`;
-  return text ? `${base}${base.includes('?') ? '&' : '?'}text=${encodeURIComponent(text)}` : base;
-}
+/** The contact form with its subject pre-filled; enquiries and booking changes go through the website. */
+export const contactHref = (topic: string) => `/contact?topic=${encodeURIComponent(topic)}`;
 
 export interface SocialLink { label: string; icon: string; url: string }
 
@@ -36,7 +32,6 @@ export function socialLinks(settings: Settings): SocialLink[] {
     { label: 'Instagram', icon: 'fa6-brands:instagram', url: setting(settings, 'instagram_url', 'https://www.instagram.com/') },
     { label: 'Facebook', icon: 'fa6-brands:facebook-f', url: setting(settings, 'facebook_url', 'https://www.facebook.com/') },
     { label: 'TikTok', icon: 'fa6-brands:tiktok', url: setting(settings, 'tiktok_url', 'https://www.tiktok.com/') },
-    { label: 'WhatsApp', icon: 'fa6-brands:whatsapp', url: whatsappUrl(settings) },
   ];
 }
 

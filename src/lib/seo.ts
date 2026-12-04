@@ -52,7 +52,7 @@ export function businessJsonLd(settings: Settings, origin: string) {
   const phone = setting(settings, 'business_phone', DEFAULT_PHONE);
   const email = setting(settings, 'business_email');
   const address = setting(settings, 'business_address');
-  const sameAs = ['instagram_url', 'facebook_url', 'tiktok_url', 'whatsapp_url'].map((key) => setting(settings, key)).filter(Boolean);
+  const sameAs = ['instagram_url', 'facebook_url', 'tiktok_url'].map((key) => setting(settings, key)).filter(Boolean);
   return {
     '@context': 'https://schema.org',
     '@type': ['HomeGoodsStore', 'HomeAndConstructionBusiness'],

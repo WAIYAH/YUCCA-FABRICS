@@ -11,7 +11,7 @@ import { formatClock, todayInNairobi } from '~/lib/format';
 import { formatMoneyWhole } from '~/lib/money';
 import { breadcrumbJsonLd, siteOrigin } from '~/lib/seo';
 import { activeServices } from '~/lib/services';
-import { getSettings, setting, whatsappUrl } from '~/lib/settings';
+import { getSettings, setting } from '~/lib/settings';
 
 const consultations = await activeServices(true);
 const settings = await getSettings(Astro.locals);
@@ -117,7 +117,7 @@ const fileInput = 'form-control mt-1 text-sm file:mr-3 file:rounded-full file:bo
               <li class="flex gap-3"><Icon name="fa6-solid:calendar-check" class="mt-1 shrink-0" /><span>Appointments during opening hours{hours && `: ${hours}`}.</span></li>
               <li class="flex gap-3"><Icon name="fa6-solid:camera" class="mt-1 shrink-0" /><span>Add a photo so we can prepare in advance.</span></li>
             </ul>
-            <a href={whatsappUrl(settings)} target="_blank" rel="noopener" class="mt-10 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-teal"><Icon name="fa6-brands:whatsapp" />Questions? WhatsApp us</a>
+            <a href="/contact" class="mt-10 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-teal"><Icon name="fa6-regular:envelope" />Questions? Send us a message</a>
           </div>
         </aside>
         <form data-ajax-form="consultation" action={actions.consultation} enctype="multipart/form-data" method="post" class="grid gap-4 p-8 sm:grid-cols-2 sm:p-10">

@@ -11,7 +11,7 @@ import { db, schema } from '~/lib/db';
 import { formatLongDate, formatTime } from '~/lib/format';
 import { googleCalendarLink } from '~/lib/ics';
 import { formatMoney, formatMoneyWhole } from '~/lib/money';
-import { getSettings, whatsappUrl } from '~/lib/settings';
+import { contactHref } from '~/lib/settings';
 import { bookingWithCourse } from '~/lib/training';
 
 const data = await bookingWithCourse(Astro.params.reference ?? '');
@@ -32,7 +32,6 @@ const end = new Date(booking.startsAt.getTime() + booking.hours * 3_600_000);
 const track = tracks[course.track];
 const look = courseLook(course.slug);
 const platform = PLATFORM_LABELS[booking.platform];
-const settings = await getSettings(Astro.locals);
 const summary = `${course.title} (Yucca Homeware Consultant)`;
 const heading = {
   'awaiting-payment': 'Almost there: pay to confirm',
@@ -91,7 +90,7 @@ const heading = {
         <div class="mt-6 flex flex-wrap gap-3 border-t border-ink/10 pt-5 text-sm">
           <a class="btn-secondary" target="_blank" rel="noopener" href={googleCalendarLink({ start: booking.startsAt, end, summary, details: `Booking ${booking.reference}`, location: booking.meetingUrl ?? platform })}><Icon name="fa6-brands:google" />Add to Google Calendar</a>
           <a class="btn-secondary" href={`/classes/booking/${booking.reference}/calendar.ics`}><Icon name="fa6-regular:calendar-plus" />Download calendar file</a>
-          <a class="btn-secondary" target="_blank" rel="noopener" href={whatsappUrl(settings, `Hello, about my class booking ${booking.reference}`)}><Icon name="fa6-brands:whatsapp" />Need to reschedule?</a>
+          <a class="btn-secondary" href={contactHref(`Reschedule class booking ${booking.reference}`)}><Icon name="fa6-regular:envelope" />Need to reschedule?</a>
         </div>
       </div>
     )}

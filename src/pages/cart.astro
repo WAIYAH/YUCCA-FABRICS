@@ -15,7 +15,6 @@ import { setFlash } from '~/lib/flash';
 import { formatMoney } from '~/lib/money';
 import { taxRate } from '~/lib/pricing';
 import { recentlyViewed } from '~/lib/recently-viewed';
-import { getSettings, whatsappUrl } from '~/lib/settings';
 
 // The bag form posts here (works without JS); with JS, quantity changes submit automatically.
 if (Astro.request.method === 'POST') {
@@ -43,7 +42,6 @@ const itemCount = lines.reduce((n, line) => n + line.quantity, 0);
 // An empty bag shows the fabrics the visitor looked at, then featured ones they haven't seen there.
 const [recent, featured] = lines.length ? [[], []] : await Promise.all([recentlyViewed(Astro.cookies), featuredProducts(8)]);
 const suggestions = featured.filter((p) => p.stock > 0 && !recent.some((seen) => seen.id === p.id)).slice(0, 4);
-const settings = await getSettings(Astro.locals);
 ---
 <BaseLayout title="Your shopping bag | Yucca Homeware" noindex>
   <section class="bg-cream"><div class="mx-auto max-w-7xl px-5 py-10"><p class="eyebrow">The things you love</p><h1 class="mt-2 font-serif text-3xl sm:text-4xl">Your shopping bag</h1><CheckoutSteps current={1} /></div></section>
@@ -98,7 +96,7 @@ const settings = await getSettings(Astro.locals);
           <ul class="mt-6 grid gap-3 border-t border-ink/10 pt-5 text-xs text-gray-600">
             <li class="flex items-center gap-3"><Icon name="fa6-solid:mobile-screen-button" class="w-4 text-sage" />Pay by M-Pesa, bank transfer or cash on delivery</li>
             <li class="flex items-center gap-3"><Icon name="fa6-solid:truck-fast" class="w-4 text-sage" />Delivery {formatMoney(totals.deliveryFeeCents)}, confirmed with your order</li>
-            <li class="flex items-center gap-3"><Icon name="fa6-solid:headset" class="w-4 text-sage" />Questions? <a class="font-semibold text-forest underline" href={whatsappUrl(settings)} target="_blank" rel="noopener">WhatsApp us</a></li>
+            <li class="flex items-center gap-3"><Icon name="fa6-solid:headset" class="w-4 text-sage" />Questions? <a class="font-semibold text-forest underline" href="/contact">Send us a message</a></li>
           </ul>
         </aside>
       </div>

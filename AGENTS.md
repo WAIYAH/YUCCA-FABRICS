@@ -90,9 +90,10 @@ After changing `wrangler.jsonc` bindings or vars, run `pnpm cf-typegen` to refre
 - Uploads go through `saveUploadedImage(file, folder)` (magic-byte check, JPEG/PNG/WebP, 5 MB, random name in R2)
   and are served from `/media/<folder>/<name>`.
 - Email: `sendEmail()` never throws; an order or booking must not fail because an email did not send.
-- Settings stored in the database are read with `getSettings(Astro.locals)` + `setting()`. Use `whatsappUrl()`,
-  `socialLinks()`, `telHref()` and `siteNumbers()` (live counts plus admin-verified milestones only; never
-  hard-code statistics).
+- Settings stored in the database are read with `getSettings(Astro.locals)` + `setting()`. Use `socialLinks()`,
+  `telHref()` and `siteNumbers()` (live counts plus admin-verified milestones only; never hard-code statistics).
+- Customers reach the business only through the website (forms, bookings, checkout), phone and email; there are no
+  WhatsApp chat links. Send enquiries to the contact form with `contactHref(topic)`, which pre-fills the subject.
 - Status pills use `<StatusBadge>`; labels come from `~/lib/labels` (`statusLabel`, `paymentMethodLabel`).
 - Header navigation is defined once in the `navLinks` and `serviceLinks` arrays in `src/components/Header.astro`
   and rendered for desktop and mobile; add pages there, not in two places. New public pages also go in

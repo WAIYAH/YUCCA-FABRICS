@@ -7,7 +7,7 @@ import YuccaSprig from '~/components/YuccaSprig.astro';
 import BaseLayout from '~/layouts/BaseLayout.astro';
 import { db, schema } from '~/lib/db';
 import { businessJsonLd, siteOrigin } from '~/lib/seo';
-import { DEFAULT_EMAIL, DEFAULT_PHONE, getSettings, setting, telHref, whatsappUrl } from '~/lib/settings';
+import { DEFAULT_EMAIL, DEFAULT_PHONE, getSettings, setting, telHref } from '~/lib/settings';
 
 const [faqs, settings] = await Promise.all([
   db.select().from(schema.faqs).where(eq(schema.faqs.isActive, true)).orderBy(asc(schema.faqs.sortOrder)).limit(8),
@@ -16,22 +16,21 @@ const [faqs, settings] = await Promise.all([
 const phone = setting(settings, 'business_phone', DEFAULT_PHONE);
 const email = setting(settings, 'business_email', DEFAULT_EMAIL);
 const channels = [
-  ['fa6-solid:phone', '#1F5B43', 'text-white', 'Call us', phone, telHref(phone), false],
-  ['fa6-brands:whatsapp', '#16646E', 'text-white', 'WhatsApp', 'Chat with us', whatsappUrl(settings), true],
-  ['fa6-regular:envelope', '#A9461E', 'text-white', 'Email', email, `mailto:${email}`, false],
+  ['fa6-solid:phone', '#1F5B43', 'text-white', 'Call us', phone, telHref(phone)],
+  ['fa6-regular:envelope', '#A9461E', 'text-white', 'Email', email, `mailto:${email}`],
 ] as const;
 // ?topic= pre-fills the subject, e.g. from the group training link on /classes.
 const subject = (Astro.url.searchParams.get('topic') ?? '').slice(0, 180);
 ---
-<BaseLayout title="Contact Us | Fabric Shop & Upholstery in Nairobi | Yucca Homeware" description="Call, WhatsApp or email Yucca Homeware in Nairobi, Kenya for upholstery fabrics, reupholstery, interior design and virtual classes." structuredData={businessJsonLd(settings, siteOrigin(Astro.url))}>
+<BaseLayout title="Contact Us | Fabric Shop & Upholstery in Nairobi | Yucca Homeware" description="Call, email or message Yucca Homeware in Nairobi, Kenya for upholstery fabrics, reupholstery, interior design and virtual classes." structuredData={businessJsonLd(settings, siteOrigin(Astro.url))}>
   <section class="relative overflow-hidden bg-cream px-5 pb-24 pt-16 text-center">
     <YuccaSprig class="pointer-events-none absolute -left-16 -top-10 hidden h-72 w-72 text-olive/10 sm:block" />
     <div class="relative"><p class="eyebrow">We’re happy to help</p><h1 class="mt-3 font-serif text-4xl sm:text-5xl">Let’s have a conversation</h1><p class="mx-auto mt-4 max-w-xl text-sm leading-7 text-gray-600">A fabric question, a project idea or a quick hello. Reach us whichever way suits you, and we’ll get back to you as soon as we can.</p></div>
   </section>
   <section class="relative mx-auto -mt-16 max-w-7xl px-5">
-    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      {channels.map(([icon, colour, iconText, label, value, href, external]) => (
-        <a href={href} target={external ? '_blank' : undefined} rel={external ? 'noopener' : undefined} class="group flex items-center gap-4 rounded-3xl bg-white p-5 shadow-lg shadow-ink/5 ring-1 ring-ink/5 transition motion-safe:hover:-translate-y-1"><span class:list={['grid h-12 w-12 shrink-0 place-items-center rounded-2xl text-lg', iconText]} style={`background-color:${colour}`}><Icon name={icon} /></span><span class="min-w-0"><span class="block text-xs font-semibold uppercase tracking-[.16em] text-gray-500">{label}</span><span class="block truncate font-semibold group-hover:text-forest">{value}</span></span></a>
+    <div class="mx-auto grid max-w-3xl grid-cols-1 gap-4 sm:grid-cols-2">
+      {channels.map(([icon, colour, iconText, label, value, href]) => (
+        <a href={href} class="group flex items-center gap-4 rounded-3xl bg-white p-5 shadow-lg shadow-ink/5 ring-1 ring-ink/5 transition motion-safe:hover:-translate-y-1"><span class:list={['grid h-12 w-12 shrink-0 place-items-center rounded-2xl text-lg', iconText]} style={`background-color:${colour}`}><Icon name={icon} /></span><span class="min-w-0"><span class="block text-xs font-semibold uppercase tracking-[.16em] text-gray-500">{label}</span><span class="block truncate font-semibold group-hover:text-forest">{value}</span></span></a>
       ))}
     </div>
   </section>
